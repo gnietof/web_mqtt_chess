@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div id="board"></div>
+
+  <script type="module">
+
+    import init, { ChessController } from "./pkg/web_mqtt_chess.js";
+      
+    const PIECES = {
+      'K': '♔', 'Q': '♕', 'R': '♖', 'B': '♗', 'N': '♘', 'P': '♙',
+      'k': '♚', 'q': '♛', 'r': '♜', 'b': '♝', 'n': '♞', 'p': '♟'
+    };
+
+    function renderBoard(data) {
+
+      const fen = data.fen;
+      const boardEl = document.getElementById('board');
+      boardEl.innerHTML = ''; // Clear existing squares
+
+      // Only the first part of FEN contains piece positions
+      const placement = fen.split(' ')[0];
+      const rows = placement.split('/');
+
+      rows.forEach((row, rowIndex) => {
+        let colIndex = 0;
+
+        for (const char of row) {
+          // If it's a number, render that many empty squares
+          if (!isNaN(char)) {
+            const emptyCount = parseInt(char, 10);
+            for (let i = 0; i < emptyCount; i++) {
+              createSquare(boardEl, rowIndex, colIndex++, '');
+            }
+          } else {
+            // Otherwise, render the piece
+            createSquare(boardEl, rowIndex, colIndex++, PIECES[char] || '');
+          }
+        }
+      });
+    }
+
+    function createSquare(container, row, col, pieceSymbol) {
+      const square = document.createElement('div');
+      const isLight = (row + col) % 2 === 0;
+      
+      square.className = `square ${isLight ? 'light' : 'dark'}`;
+      square.textContent = pieceSymbol;
+      container.appendChild(square);
+    }
+
+    async function run() {
+      await init();
+      const chess = new ChessController("gnf/chess/web", "gnf/chess");
+      await chess.connect("ws://test.mosquitto.org:8080");
+
+      await chess.subscribe_game((_, payload) => {
+        const data = new TextDecoder().decode(payload);
+        console.log(data);
+        const json = JSON.parse(data);
+        renderBoard(json);
+      });
+
+    }
+    run();
+  </script>
+
+
+  <style>
+    #board {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      width: 480px;
+      height: 480px;
+      border: 2px solid #333;
+      user-select: none;
+    }
+    .square {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-family: "Noto Sans Symbols 2", sans-serif;
+    }
+    .light { background-color: #f0d9b5; }
+    .dark  { background-color: #b58863; }    
+  </style>
+</body>
+</html>
