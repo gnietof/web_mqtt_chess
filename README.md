@@ -20,6 +20,8 @@ This is a WIN. Whites gave checkmate. Whites were playing at 3100 ELO and blacks
 This is a DRAW with whites playing at 3100 ELO and blacks at 3000 ELO.  
 <img width="489" height="490" alt="image" src="https://github.com/user-attachments/assets/1cedc363-af33-432d-9a36-4f6429e309f9" />
 
-This game ended because of 'insufficient material'. Both players were playing at 3100 ELO.  
+This game ended in a DRAW because of 'insufficient material'. Both players were playing at 3100 ELO.  
 <img width="490" height="491" alt="image" src="https://github.com/user-attachments/assets/f9baee5b-12ca-49eb-9f8a-3e628cc2978e" />
 
+And this one is a DRAW because of a stalemate. Both players were playing at 3100 ELO.  
+<img width="491" height="492" alt="Screenshot 2026-12-23 201428" src="https://github.com/user-attachments/assets/0929b9b9-4cf8-429c-bab1-ff3eefd179c1" />
