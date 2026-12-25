@@ -2,6 +2,7 @@
 This is just an exercise to create a visualization running a simple WASM application in a Web browser for the [Chess WASM](https://github.com/gnietof/chess-wasm/) project.
 Chess WASM plays a chess game (using the Stockfish engine) and publishes each move in a MQTT topic. Web MQTT Chess subscribes to that topic and updates dynamically the game on screen.
 
+## Running
 This application runs in a web browser. So running an HTTP server which provides the binary file is required. 
 The easiest way is just running this Python command while in the directory where the project is stored.
 ```
